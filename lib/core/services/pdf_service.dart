@@ -114,12 +114,10 @@ class PdfService {
                   ...order.products.map((product) {
                     return pw.TableRow(
                       children: [
-                        _buildArabicCell(
-                          "${product.totalPrice?.formatAsCurrency()} ${globalKey.currentContext!.l10n.currency}",
-                        ),
-                        _buildArabicCell(product.quantity.toString()),
+                        _buildArabicCell("${product.totalPrice?.formatAsCurrency()} ${globalKey.currentContext!.l10n.currency}",),
+                        _buildArabicCell(product.quantity.toString(),fontSize: 16,fontWeight: pw.FontWeight.bold),
                         _buildArabicCell(product.productName ?? ""),
-                        _buildArabicCell(product.productCode ?? ""),
+                        _buildArabicCell(product.productCode ?? "",fontSize: 16,fontWeight: pw.FontWeight.bold),
                       ],
                     );
                   }),
@@ -306,6 +304,14 @@ class PdfService {
         pageFormat: PdfPageFormat.a4,
         build: (pw.Context context) {
           return [
+            pw.Directionality(
+              textDirection: pw.TextDirection.rtl,
+              child: pw.Text(
+                brand.name ?? "",
+                style: pw.TextStyle(fontSize: 22, fontWeight: pw.FontWeight.bold),
+              ),
+            ),
+            pw.SizedBox(height: 18),
             pw.Wrap(
               spacing: 5,
               runSpacing: 5,
@@ -327,7 +333,7 @@ class PdfService {
     return file;
   }
 
-  static pw.Widget _buildArabicCell(String text, {bool isHeader = false}) {
+  static pw.Widget _buildArabicCell(String text, {bool isHeader = false,double? fontSize,pw.FontWeight? fontWeight}) {
     return pw.Container(
       alignment: pw.Alignment.center,
       padding: const pw.EdgeInsets.all(8),
@@ -335,7 +341,9 @@ class PdfService {
         text,
         textDirection: pw.TextDirection.rtl,
         textAlign: pw.TextAlign.center,
-        style: isHeader ? pw.TextStyle(fontWeight: pw.FontWeight.bold) : null,
+        style: isHeader
+            ? pw.TextStyle(fontWeight: pw.FontWeight.bold)
+            : pw.TextStyle(fontSize: fontSize, fontWeight: fontWeight),
       ),
     );
   }
