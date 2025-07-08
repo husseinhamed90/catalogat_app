@@ -62,16 +62,6 @@ class _EditBrandScreenState extends State<EditBrandScreen> {
                       ),
                     ),
                     onPressed: () async {
-                      final isExists = widget.brandsCubit.checkIfBrandNameExists(_brandNameController.text.trim());
-                      if (isExists) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(context.l10n.error_brandNameAlreadyExists),
-                            duration: const Duration(seconds: 2),
-                          ),
-                        );
-                        return;
-                      }
                       if (_formKey.currentState!.validate()) {
                         final updateBrandSuccess = await widget.brandsCubit.updateBrand(
                           UpdateBrandParams(
@@ -139,11 +129,11 @@ class _EditBrandScreenState extends State<EditBrandScreen> {
                     },
                     child: BlocBuilder<BrandsCubit,BrandsState>(
                       buildWhen: (prevState, currentState) {
-                        if (prevState.imageFile != currentState.imageFile) return true;
+                        if (prevState.excelFile != currentState.excelFile) return true;
                         return false;
                       },
                       builder: (context,state) {
-                        if (state.imageFile == null && widget.brand.logoUrl == null) {
+                        if (state.excelFile == null && widget.brand.logoUrl == null) {
                           return DottedBorder(
                             padding: EdgeInsets.zero,
                             borderType: BorderType.Circle,
@@ -179,12 +169,12 @@ class _EditBrandScreenState extends State<EditBrandScreen> {
                           borderRadius: BorderRadius.circular(90),
                           child: Builder(
                               builder: (context) {
-                                if (state.imageFile?.path.isNotEmpty ?? false) {
+                                if (state.excelFile?.path.isNotEmpty ?? false) {
                                   return CircleAvatar(
                                     radius: 90,
                                     backgroundColor: Colors.transparent,
                                     backgroundImage: FileImage(
-                                      File(state.imageFile!.path),
+                                      File(state.excelFile!.path),
                                     ),
                                   );
                                 }

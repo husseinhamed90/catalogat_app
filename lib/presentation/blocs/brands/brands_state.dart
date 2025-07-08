@@ -2,7 +2,7 @@ part of 'brands_cubit.dart';
 
 class BrandsState extends Equatable {
 
-  final XFile? imageFile;
+  final XFile? excelFile;
   final BrandEntity? selectedBrand;
   final String productName;
   final String productPrice1;
@@ -11,6 +11,7 @@ class BrandsState extends Equatable {
   final Resource<BrandEntity> updateBrandResource;
   final Resource<BrandEntity> deleteBrandResource;
   final Resource<ProductEntity> addProductResource;
+  final Resource<bool> addBulkOfProductsResource;
   final Resource<ProductEntity> updateProductResource;
   final Resource<bool> deleteProductResource;
   final Resource<List<BrandEntity>> brandsResource;
@@ -19,7 +20,7 @@ class BrandsState extends Equatable {
   final Resource<File> generatePdfFileResource;
 
   const BrandsState({
-    this.imageFile,
+    this.excelFile,
     this.selectedBrand,
     this.productName = '',
     this.productCode = '',
@@ -33,12 +34,13 @@ class BrandsState extends Equatable {
     this.deleteProductResource = const Resource.initial(),
     this.updateProductResource = const Resource.initial(),
     this.generatePdfFileResource = const Resource.initial(),
+    this.addBulkOfProductsResource = const Resource.initial(),
     this.fetchBrandProductsResource = const Resource.initial(),
   });
 
   @override
   List<Object?> get props => [
-    imageFile,
+    excelFile,
     selectedBrand,
     brandsResource,
     productName,
@@ -52,6 +54,7 @@ class BrandsState extends Equatable {
     updateProductResource,
     deleteProductResource,
     generatePdfFileResource,
+    addBulkOfProductsResource,
     fetchBrandProductsResource,
   ];
 
@@ -60,7 +63,7 @@ class BrandsState extends Equatable {
     String? productCode,
     String? productPrice1,
     String? productPrice2,
-    Optional<XFile>? imageFile,
+    Optional<XFile>? excelFile,
     Optional<BrandEntity>? selectedBrand,
     Resource<BrandEntity>? addBrandResource,
     Resource<BrandEntity>? updateBrandResource,
@@ -70,6 +73,7 @@ class BrandsState extends Equatable {
     Resource<ProductEntity>? updateProductResource,
     Resource<File>? generatePdfFileResource,
     Resource<bool>? deleteProductResource,
+    Resource<bool>? addBulkOfProductsResource,
     Resource<List<ProductEntity>>? fetchBrandProductsResource,
   }) {
     return BrandsState(
@@ -77,7 +81,7 @@ class BrandsState extends Equatable {
       productName: productName ?? this.productName,
       productPrice1: productPrice1 ?? this.productPrice1,
       productPrice2: productPrice2 ?? this.productPrice2,
-      imageFile: imageFile != null ? imageFile.value : this.imageFile,
+      excelFile: excelFile != null ? excelFile.value : this.excelFile,
       selectedBrand: selectedBrand != null ? selectedBrand.value : this.selectedBrand,
       brandsResource: brandsResource ?? this.brandsResource,
       addBrandResource: addBrandResource ?? this.addBrandResource,
@@ -87,6 +91,7 @@ class BrandsState extends Equatable {
       generatePdfFileResource: generatePdfFileResource ?? this.generatePdfFileResource,
       updateProductResource: updateProductResource ?? this.updateProductResource,
       deleteProductResource: deleteProductResource ?? this.deleteProductResource,
+      addBulkOfProductsResource: addBulkOfProductsResource ?? this.addBulkOfProductsResource,
       fetchBrandProductsResource: fetchBrandProductsResource ?? this.fetchBrandProductsResource,
     );
   }

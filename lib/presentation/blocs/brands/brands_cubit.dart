@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:catalogat_app/core/services/excel_service.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:catalogat_app/core/dependencies.dart';
 import 'package:catalogat_app/data/models/models.dart';
@@ -9,7 +10,7 @@ import 'package:catalogat_app/domain/use_cases/use_cases.dart';
 part 'brands_state.dart';
 
 class BrandsCubit extends Cubit<BrandsState> {
-  BrandsCubit(this._addBrandUseCase, this._deleteBrandUseCase, this._updateBrandUseCase, this._fetchBrandsUseCase, this._addProductUseCase, this._updateProductUseCase, this._deleteProductUseCase, this._uploadFileToStorageUseCase, this._reorderBrandProductsUseCase, this._generateBrandProductsPdfFileUseCase) : super(BrandsState());
+  BrandsCubit(this._addBrandUseCase, this._deleteBrandUseCase, this._updateBrandUseCase, this._fetchBrandsUseCase, this._addProductUseCase,this._addBulkOfProductsUseCase, this._updateProductUseCase, this._deleteProductUseCase, this._uploadFileToStorageUseCase, this._reorderBrandProductsUseCase, this._generateBrandProductsPdfFileUseCase, this._deleteBrandWithProductsUseCase) : super(BrandsState());
 
   final AddBrandUseCase _addBrandUseCase;
   final DeleteBrandUseCase _deleteBrandUseCase;
@@ -18,8 +19,10 @@ class BrandsCubit extends Cubit<BrandsState> {
   final AddProductUseCase _addProductUseCase;
   final UpdateProductUseCase _updateProductUseCase;
   final DeleteProductUseCase _deleteProductUseCase;
+  final AddBulkOfProductsUseCase _addBulkOfProductsUseCase;
   final UploadFileToStorageUseCase _uploadFileToStorageUseCase;
   final ReorderBrandProductsUseCase _reorderBrandProductsUseCase;
+  final DeleteBrandWithProductsUseCase _deleteBrandWithProductsUseCase;
   final GenerateBrandProductsPdfFileUseCase _generateBrandProductsPdfFileUseCase;
 
 
@@ -36,11 +39,12 @@ class BrandsCubit extends Cubit<BrandsState> {
     return resource.isSuccess;
   }
 
+
   Future<(bool,String?)> addBrand({required AddBrandParams requestModel}) async {
     emit(state.copyWith(addBrandResource: Resource.loading()));
-    if (state.imageFile != null) {
+    if (state.excelFile != null) {
       final Resource<String>? uploadFileResource = await _uploadFileToStorageUseCase(
-        state.imageFile?.path ?? "",
+        state.excelFile?.path ?? "",
       );
       if (uploadFileResource != null && uploadFileResource.isSuccess) {
         requestModel = requestModel.copyWith(logo: uploadFileResource.data);
@@ -53,9 +57,9 @@ class BrandsCubit extends Cubit<BrandsState> {
 
   Future<(bool,String?)> updateBrand(UpdateBrandParams updateBrandParams) async {
     emit(state.copyWith(updateBrandResource: Resource.loading()));
-    if (state.imageFile != null) {
+    if (state.excelFile != null) {
       final Resource<String>? uploadFileResource = await _uploadFileToStorageUseCase(
-        state.imageFile?.path ?? "",
+        state.excelFile?.path ?? "",
       );
       if (uploadFileResource != null && uploadFileResource.isSuccess) {
         updateBrandParams = updateBrandParams.copyWith(imageUrl: uploadFileResource.data);
@@ -85,8 +89,27 @@ class BrandsCubit extends Cubit<BrandsState> {
     return (resource.isSuccess, resource.message ?? "Failed to delete brand");
   }
 
+  Future<(bool,String?)> deleteBrandWithProducts(String brandId) async {
+    final brands = state.brandsResource.data;
+    final updatedBrands = brands?.where((brand) => brand.id != brandId).toList();
+    emit(state.copyWith(
+      deleteBrandResource: Resource.loading(),
+        brandsResource: Resource.success(updatedBrands ?? []),
+    ));
+    final resource = await _deleteBrandWithProductsUseCase(brandId);
+    if (resource.isSuccess) {
+      emit(state.copyWith(deleteBrandResource: resource));
+    } else {
+      emit(state.copyWith(
+        deleteBrandResource: resource,
+        brandsResource: Resource.success(brands ?? []),
+      ));
+    }
+    return (resource.isSuccess, resource.message ?? "Failed to delete brand with products");
+  }
+
   void setFileImage(XFile? file) {
-    emit(state.copyWith(imageFile: Optional(file)));
+    emit(state.copyWith(excelFile: Optional(file)));
   }
 
   void selectedBrand(BrandEntity? currentBrand) {
@@ -95,9 +118,9 @@ class BrandsCubit extends Cubit<BrandsState> {
 
   Future<(bool,String)> addProduct({required AddProductParams addProductParams}) async {
     emit(state.copyWith(addProductResource: Resource.loading()));
-    if (state.imageFile != null) {
+    if (state.excelFile != null) {
       final Resource<String>? uploadFileResource = await _uploadFileToStorageUseCase(
-        state.imageFile?.path ?? "",
+        state.excelFile?.path ?? "",
       );
       if (uploadFileResource != null && uploadFileResource.isSuccess) {
         addProductParams = addProductParams.copyWith(productImage: uploadFileResource.data);
@@ -110,9 +133,9 @@ class BrandsCubit extends Cubit<BrandsState> {
 
   Future<(bool,String?)> updateProduct({required UpdateProductParams updateProductParams}) async {
     emit(state.copyWith(updateProductResource: Resource.loading()));
-    if (state.imageFile != null) {
+    if (state.excelFile != null) {
       final Resource<String>? uploadFileResource = await _uploadFileToStorageUseCase(
-        state.imageFile?.path ?? "",
+        state.excelFile?.path ?? "",
       );
       if (uploadFileResource != null && uploadFileResource.isSuccess) {
         updateProductParams = updateProductParams.copyWith(imageUrl: uploadFileResource.data);
@@ -147,7 +170,7 @@ class BrandsCubit extends Cubit<BrandsState> {
 
   void resetState() {
     emit(state.copyWith(
-      imageFile: Optional(null),
+      excelFile: Optional(null),
       selectedBrand: Optional(null),
     ));
   }
@@ -187,9 +210,25 @@ class BrandsCubit extends Cubit<BrandsState> {
       id: product.id ?? "",
       position: product.position ?? 0
     )).toList());
-    print("reorderBrandProducts resource: ${resource.isSuccess}");
     if (!resource.isSuccess) {
       emit(state.copyWith(brandsResource: brandsResource));
     }
   }
+
+  Future<(bool,String)> addBulkOfProducts(double discountPercent) async {
+    emit(state.copyWith(addBulkOfProductsResource: Resource.loading()));
+    List<AddProductParams> products = await readProductsFromExcel(state.excelFile?.path);
+    List<AddProductParams> updatedProducts = products.map((AddProductParams product) {
+      double discount = product.price1 != null ? product.price1! * (discountPercent / 100) : 0;
+      double price2 = product.price1 != null ? product.price1! - discount : 0;
+      return product.copyWith(
+        brandId: state.selectedBrand?.id,
+        price2: price2,
+      );
+    }).toList();
+    final resource = await _addBulkOfProductsUseCase(updatedProducts);
+    emit(state.copyWith(addBulkOfProductsResource: resource));
+    return (resource.isSuccess, resource.message ?? "Failed to add products");
+  }
+
 }

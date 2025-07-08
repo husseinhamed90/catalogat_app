@@ -40,8 +40,6 @@ class ProductModel implements EntityConverter<ProductModel, ProductEntity> {
 
   @override
   ProductEntity toEntity() {
-    print("id : $id");
-    print("position : $position");
     return ProductEntity(
       id: id,
       name: name,

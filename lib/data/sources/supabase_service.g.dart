@@ -119,6 +119,39 @@ class _SupabaseService implements SupabaseService {
   }
 
   @override
+  Future<ApiResult<BrandModel>> deleteBrandWithProducts(
+    DeleteBrandWithProductsParams brandRequest,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(brandRequest.toJson());
+    final _options = _setStreamType<ApiResult<BrandModel>>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'delete_brand_with_products',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ApiResult<BrandModel> _value;
+    try {
+      _value = ApiResult<BrandModel>.fromJson(
+        _result.data!,
+        (json) => BrandModel.fromJson(json as Map<String, dynamic>),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<ApiResult<BrandModel>> updateBrand(
     UpdateBrandParams brandRequest,
   ) async {
@@ -209,6 +242,72 @@ class _SupabaseService implements SupabaseService {
       _value = ApiResult<ProductModel>.fromJson(
         _result.data!,
         (json) => ProductModel.fromJson(json as Map<String, dynamic>),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<ApiResult<ProductModel>> updateProductWithImageSync(
+    UpdateProductParams updateProductParams,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(updateProductParams.toJson());
+    final _options = _setStreamType<ApiResult<ProductModel>>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'update_product_with_image_sync',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ApiResult<ProductModel> _value;
+    try {
+      _value = ApiResult<ProductModel>.fromJson(
+        _result.data!,
+        (json) => ProductModel.fromJson(json as Map<String, dynamic>),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<ApiResult<DummyModel>> addBulkOfProducts(
+    ProductsBulkModel productsBulkModel,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(productsBulkModel.toJson());
+    final _options = _setStreamType<ApiResult<DummyModel>>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'insert_products_bulk',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ApiResult<DummyModel> _value;
+    try {
+      _value = ApiResult<DummyModel>.fromJson(
+        _result.data!,
+        (json) => DummyModel.fromJson(json as Map<String, dynamic>),
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);

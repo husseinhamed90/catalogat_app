@@ -197,6 +197,12 @@ abstract class AppLocalizations {
   /// **'Add product image'**
   String get label_addProductImage;
 
+  /// No description provided for @label_addExcelFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Excel File'**
+  String get label_addExcelFile;
+
   /// No description provided for @label_productName.
   ///
   /// In en, this message translates to:
@@ -233,6 +239,18 @@ abstract class AppLocalizations {
   /// **'Enter price 2'**
   String get label_price2Hint;
 
+  /// No description provided for @label_discountPercentage.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount Percentage'**
+  String get label_discountPercentage;
+
+  /// No description provided for @label_discountPercentageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter discount percentage'**
+  String get label_discountPercentageHint;
+
   /// No description provided for @label_selectBrand.
   ///
   /// In en, this message translates to:
@@ -248,13 +266,13 @@ abstract class AppLocalizations {
   /// No description provided for @action_createProduct.
   ///
   /// In en, this message translates to:
-  /// **'Create Product'**
+  /// **'Add Products'**
   String get action_createProduct;
 
   /// No description provided for @title_add_product_screen.
   ///
   /// In en, this message translates to:
-  /// **'Add Product'**
+  /// **'Add Products'**
   String get title_add_product_screen;
 
   /// No description provided for @action_editProduct.
@@ -670,6 +688,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Are you sure you want to apply these changes?'**
   String get popUp_confirmation;
+
+  /// No description provided for @error_invalidDiscountPercentage.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid discount percentage'**
+  String get error_invalidDiscountPercentage;
+
+  /// No description provided for @error_invalidDiscountPercentageRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount percentage must be a number between 0 and 100'**
+  String get error_invalidDiscountPercentageRange;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

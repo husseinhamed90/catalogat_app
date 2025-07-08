@@ -18,11 +18,13 @@ void setupLocator() {
     sl<UpdateBrandUseCase>(),
     sl<FetchBrandsUseCase>(),
     sl<AddProductUseCase>(),
+    sl<AddBulkOfProductsUseCase>(),
     sl<UpdateProductUseCase>(),
     sl<DeleteProductUseCase>(),
     sl<UploadFileToStorageUseCase>(),
     sl<ReorderBrandProductsUseCase>(),
     sl<GenerateBrandProductsPdfFileUseCase>(),
+    sl<DeleteBrandWithProductsUseCase>(),
   ));
 
   sl.registerFactory<CompanyCubit>(() => CompanyCubit(
@@ -63,6 +65,7 @@ void setupLocator() {
   sl.registerFactory<AddProductUseCase>(() => AddProductUseCase(sl<ProductsRepo>()));
   sl.registerFactory<UpdateProductUseCase>(() => UpdateProductUseCase(sl<ProductsRepo>()));
   sl.registerFactory<DeleteProductUseCase>(() => DeleteProductUseCase(sl<ProductsRepo>()));
+  sl.registerFactory<AddBulkOfProductsUseCase>(() => AddBulkOfProductsUseCase(sl<ProductsRepo>()));
 
   sl.registerFactory<UploadFileToStorageUseCase>(() => UploadFileToStorageUseCase(sl<StorageRepo>()));
 
@@ -77,6 +80,7 @@ void setupLocator() {
   sl.registerFactory<DeleteSelectedOrdersUseCase>(() => DeleteSelectedOrdersUseCase(sl<OrdersRepository>()));
   sl.registerFactory<DeleteSelectedCustomersUseCase>(() => DeleteSelectedCustomersUseCase(sl<CustomerRepository>()));
   sl.registerFactory<ReorderBrandProductsUseCase>(() => ReorderBrandProductsUseCase(sl<BrandsRepo>()));
+  sl.registerFactory<DeleteBrandWithProductsUseCase>(() => DeleteBrandWithProductsUseCase(sl<BrandsRepo>()));
 
   sl.registerLazySingleton<Dio>(() => Dio(
     BaseOptions(

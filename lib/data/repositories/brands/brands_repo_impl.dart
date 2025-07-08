@@ -30,6 +30,16 @@ class BrandsRepoImpl extends BrandsRepo {
   }
 
   @override
+  Future<Resource<BrandEntity>> deleteBrandWithProducts(String brandId) async {
+    try {
+      final response = await _supabaseService.deleteBrandWithProducts(DeleteBrandWithProductsParams(brandId: brandId));
+      return response.toResource((data) => data.toEntity());
+    } catch (e) {
+      return Resource.failure("Failed to delete brand with products");
+    }
+  }
+
+  @override
   Future<Resource<List<BrandEntity>>> getBrands() async{
     try {
       final response = await _supabaseService.getBrandsWithProducts();

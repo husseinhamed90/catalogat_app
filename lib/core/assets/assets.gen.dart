@@ -31,6 +31,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/ic_document.svg
   String get icDocument => 'assets/icons/ic_document.svg';
 
+  /// File path: assets/icons/ic_excel.svg
+  String get icExcel => 'assets/icons/ic_excel.svg';
+
   /// File path: assets/icons/ic_generate_pdf.svg
   String get icGeneratePdf => 'assets/icons/ic_generate_pdf.svg';
 
@@ -53,6 +56,7 @@ class $AssetsIconsGen {
   List<String> get values => [
     icCamera,
     icDocument,
+    icExcel,
     icGeneratePdf,
     icHome,
     icLeftArrow,

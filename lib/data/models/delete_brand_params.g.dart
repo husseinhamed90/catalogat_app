@@ -7,7 +7,13 @@ part of 'delete_brand_params.dart';
 // **************************************************************************
 
 DeleteBrandParams _$DeleteBrandParamsFromJson(Map<String, dynamic> json) =>
-    DeleteBrandParams(brandId: json['brand_id'] as String);
+    DeleteBrandParams(
+      brandId: json['brand_id'] as String?,
+      brandToDelete: json['brand_to_delete'] as String?,
+    );
 
 Map<String, dynamic> _$DeleteBrandParamsToJson(DeleteBrandParams instance) =>
-    <String, dynamic>{'brand_id': instance.brandId};
+    <String, dynamic>{
+      'brand_id': instance.brandId,
+      'brand_to_delete': instance.brandToDelete,
+    };

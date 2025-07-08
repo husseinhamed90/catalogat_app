@@ -60,6 +60,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get label_addProductImage => 'Add product image';
 
   @override
+  String get label_addExcelFile => 'Add Excel File';
+
+  @override
   String get label_productName => 'Product Name';
 
   @override
@@ -78,16 +81,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get label_price2Hint => 'Enter price 2';
 
   @override
+  String get label_discountPercentage => 'Discount Percentage';
+
+  @override
+  String get label_discountPercentageHint => 'Enter discount percentage';
+
+  @override
   String get label_selectBrand => 'Select Brand';
 
   @override
   String get label_selectBrandHint => 'Select brand';
 
   @override
-  String get action_createProduct => 'Create Product';
+  String get action_createProduct => 'Add Products';
 
   @override
-  String get title_add_product_screen => 'Add Product';
+  String get title_add_product_screen => 'Add Products';
 
   @override
   String get action_editProduct => 'Edit Product';
@@ -303,4 +312,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get popUp_confirmation => 'Are you sure you want to apply these changes?';
+
+  @override
+  String get error_invalidDiscountPercentage => 'Invalid discount percentage';
+
+  @override
+  String get error_invalidDiscountPercentageRange => 'Discount percentage must be a number between 0 and 100';
 }

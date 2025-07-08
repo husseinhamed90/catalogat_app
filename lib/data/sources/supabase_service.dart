@@ -19,6 +19,10 @@ abstract class SupabaseService {
   @POST('delete_brand')
   Future<ApiResult<BrandModel>> deleteBrand(@Body() DeleteBrandParams brandRequest);
 
+  //delete_brand
+  @POST('delete_brand_with_products')
+  Future<ApiResult<BrandModel>> deleteBrandWithProducts(@Body() DeleteBrandWithProductsParams brandRequest);
+
 
   //update_brand
   @POST('update_brand')
@@ -32,6 +36,14 @@ abstract class SupabaseService {
   //update_product
   @POST('update_product')
   Future<ApiResult<ProductModel>> updateProduct(@Body() UpdateProductParams updateProductParams);
+
+  //update_product
+  @POST('update_product_with_image_sync')
+  Future<ApiResult<ProductModel>> updateProductWithImageSync(@Body() UpdateProductParams updateProductParams);
+
+  //addBulkOfProducts
+  @POST('insert_products_bulk')
+  Future<ApiResult<DummyModel>> addBulkOfProducts(@Body() ProductsBulkModel productsBulkModel);
 
   //delete_product
   @POST('delete_product')

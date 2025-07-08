@@ -1,8 +1,5 @@
-import 'dart:io';
-
 import 'package:catalogat_app/core/constants/app_constants.dart';
-import 'package:catalogat_app/core/services/photo_picker.dart';
-import 'package:catalogat_app/data/models/models.dart';
+import 'package:catalogat_app/core/services/file_picker_service.dart';
 import 'package:catalogat_app/domain/entities/entities.dart';
 import 'package:catalogat_app/presentation/blocs/blocs.dart';
 import 'package:dotted_border/dotted_border.dart';
@@ -23,17 +20,8 @@ class _AddNewProductScreenState extends State<AddNewProductScreen> {
 
   final _formKey = GlobalKey<FormState>();
 
-  final FocusNode _productNameFocusNode = FocusNode();
-  final TextEditingController _productNameController = TextEditingController();
-
-  final FocusNode _productPrice1FocusNode = FocusNode();
-  final TextEditingController _productPrice1Controller = TextEditingController();
-
-  final FocusNode _productPrice2FocusNode = FocusNode();
-  final TextEditingController _productPrice2Controller = TextEditingController();
-
-  final FocusNode _productCodeFocusNode = FocusNode();
-  final TextEditingController _productCodeController = TextEditingController();
+  final FocusNode _discountPercentFocusNode = FocusNode();
+  final TextEditingController _discountPercentController = TextEditingController();
 
   late BrandsCubit _brandsCubit;
   late List<BrandEntity> _brands;
@@ -58,7 +46,8 @@ class _AddNewProductScreenState extends State<AddNewProductScreen> {
             child: BlocBuilder<BrandsCubit, BrandsState>(
               buildWhen: (previous, current) {
                 if(previous.selectedBrand != current.selectedBrand) return true;
-                if(previous.addProductResource != current.addProductResource) return true;
+                if(previous.excelFile != current.excelFile) return true;
+                if(previous.addBulkOfProductsResource != current.addBulkOfProductsResource) return true;
                 return false;
               },
               builder: (context, state) {
@@ -71,16 +60,10 @@ class _AddNewProductScreenState extends State<AddNewProductScreen> {
                     ),
                   ),
                   onPressed: () async{
-                    if (_formKey.currentState!.validate()) {
-                      final addProductSuccess = await _brandsCubit.addProduct(
-                        addProductParams: AddProductParams(
-                          name: _productNameController.text,
-                          brandId: state.selectedBrand?.id,
-                          productCode: _productCodeController.text,
-                          price1: double.tryParse(_productPrice1Controller.text),
-                          price2: double.tryParse(_productPrice2Controller.text),
-                        ),
-                      );
+                    if (_formKey.currentState!.validate() && state.excelFile != null) {
+                      print("sdfdsfsdfdf");
+                      double discountPercent = double.tryParse(_discountPercentController.text) ?? 0.0;
+                      final addProductSuccess = await _brandsCubit.addBulkOfProducts(discountPercent);
                       if(addProductSuccess.$1) {
                         _brandsCubit.getBrands(false);
                         ScaffoldMessenger.of(globalKey.currentContext!).showSnackBar(
@@ -103,7 +86,7 @@ class _AddNewProductScreenState extends State<AddNewProductScreen> {
                   },
                   child: Builder(
                       builder: (context) {
-                        if (state.addProductResource.isLoading) {
+                        if (state.addBulkOfProductsResource.isLoading) {
                           return CircularProgressIndicator(
                             color: Colors.white,
                           );
@@ -132,28 +115,26 @@ class _AddNewProductScreenState extends State<AddNewProductScreen> {
                   InkWell(
                     borderRadius: BorderRadius.circular(90),
                     onTap: () async {
-                      final pickedFile = await PhotoPickerService.pickImage(
-                        ImageSource.gallery,
-                      );
+                      final pickedFile = await FilePickerService.pickFile();
                       if (pickedFile != null) {
-                        _brandsCubit.setFileImage(pickedFile);
+                        _brandsCubit.setFileImage(XFile(pickedFile));
                       }
                     },
                     child: BlocBuilder<BrandsCubit,BrandsState>(
                         bloc: _brandsCubit,
                         buildWhen: (prevState, currentState) {
-                          if (prevState.imageFile != currentState.imageFile) return true;
+                          if (prevState.excelFile != currentState.excelFile) return true;
                           return false;
                         },
                         builder: (context,state) {
-                          if (state.imageFile != null) {
+                          if (state.excelFile != null) {
                             return ClipRRect(
                               borderRadius: BorderRadius.circular(90),
-                              child: Image.file(
-                                File(state.imageFile!.path),
+                              child: SvgPicture.asset(
+                                Assets.icons.icExcel,
                                 fit: BoxFit.cover,
-                                width: 180,
-                                height: 180,
+                                width: 100,
+                                height: 100,
                               ),
                             );
                           }
@@ -169,13 +150,13 @@ class _AddNewProductScreenState extends State<AddNewProductScreen> {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     SvgPicture.asset(
-                                      Assets.icons.icCamera,
+                                      Assets.icons.icExcel,
                                       width: 40,
                                       height: 40,
                                     ),
                                     Gap(Dimens.verticalSemiSmall),
                                     Text(
-                                      context.l10n.label_addProductImage,
+                                      context.l10n.label_addExcelFile,
                                       style: TextStyle(
                                         color: Colors.black,
                                         fontSize: FontSize.xSmall,
@@ -193,85 +174,24 @@ class _AddNewProductScreenState extends State<AddNewProductScreen> {
                   Gap(Dimens.verticalLarge),
                   BlocBuilder<BrandsCubit, BrandsState>(
                     buildWhen: (previous, current) {
-                      if(previous.productName != current.productName) return true;
-                      return false;
-                    },
-                    builder: (context, state) {
-                      return TextInputField(
-                        maxLines: 3,
-                        controller: _productNameController,
-                        focusNode: _productNameFocusNode,
-                        label: context.l10n.label_productName,
-                        onChanged: (value) {
-                          _brandsCubit.setProductName(value);
-                        },
-                        hint: context.l10n.label_productNameHint,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return context.l10n.error_requiredField;
-                          }
-                          return null;
-                        },
-                      );
-                    },
-                  ),
-                  Gap(Dimens.verticalLarge),
-                  BlocBuilder<BrandsCubit, BrandsState>(
-                    buildWhen: (previous, current) {
-                      if(previous.productCode != current.productCode) return true;
-                      return false;
-                    },
-                    builder: (context, state) {
-                      return TextInputField(
-                        controller: _productCodeController,
-                        focusNode: _productCodeFocusNode,
-                        label: context.l10n.label_productCode,
-                        onChanged: (value) {
-                          _brandsCubit.setProductCode(value);
-                        },
-                        hint: context.l10n.label_productCodeHint,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return context.l10n.error_requiredField;
-                          }
-                          return null;
-                        },
-                      );
-                    },
-                  ),
-                  Gap(Dimens.verticalLarge),
-                  BlocBuilder<BrandsCubit, BrandsState>(
-                    buildWhen: (previous, current) {
-                      if(previous.productPrice1 != current.productPrice1) return true;
-                      return false;
-                    },
-                    builder: (context, state) {
-                      return AmountInputField(
-                        focusNode: _productPrice1FocusNode,
-                        controller: _productPrice1Controller,
-                        label: context.l10n.label_price1,
-                        hint: context.l10n.label_price1Hint,
-                        onChanged: (value) {
-                          _brandsCubit.setProductPrice1(value);
-                        },
-                      );
-                    },
-                  ),
-                  Gap(Dimens.verticalLarge),
-                  BlocBuilder<BrandsCubit, BrandsState>(
-                    buildWhen: (previous, current) {
                       if(previous.productPrice2 != current.productPrice2) return true;
                       return false;
                     },
                     builder: (context, state) {
-                      return AmountInputField(
-                        focusNode: _productPrice2FocusNode,
-                        controller: _productPrice2Controller,
-                        label: context.l10n.label_price2,
-                        hint: context.l10n.label_price2Hint,
-                        onChanged: (value) {
-                          _brandsCubit.setProductPrice2(value);
+                      return TextInputField(
+                        keyboardType: TextInputType.number,
+                        focusNode: _discountPercentFocusNode,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) return context.l10n.error_requiredField;
+                          if (double.tryParse(value) == null) return context.l10n.error_invalidDiscountPercentage;
+                          if (double.tryParse(value)! < 0 || double.tryParse(value)! > 100) {
+                            return context.l10n.error_invalidDiscountPercentageRange;
+                          }
+                          return null;
                         },
+                        controller: _discountPercentController,
+                        label: context.l10n.label_discountPercentage,
+                        hint: context.l10n.label_discountPercentageHint,
                       );
                     },
                   ),

@@ -42,4 +42,27 @@ class ProductsRepoImpl implements ProductsRepo {
       return Resource.failure("Failed to update product");
     }
   }
+
+  @override
+  Future<Resource<ProductEntity>> updateProductWithImageSync(UpdateProductParams updateProductParams) async {
+    try {
+      final apiResponse = await _supabaseService.updateProductWithImageSync(updateProductParams);
+      return apiResponse.toResource((data) => data.toEntity());
+    } catch (e) {
+      return Resource.failure("Failed to update product");
+    }
+  }
+
+  @override
+  Future<Resource<bool>> addBulkOfProducts(List<AddProductParams> products) async {
+    try {
+      final apiResponse = await _supabaseService.addBulkOfProducts(ProductsBulkModel(products: products));
+      if (apiResponse.toResource().isSuccess) {
+        return Resource.success(true, message: apiResponse.toResource().message);
+      }
+      return Resource.failure(apiResponse.toResource().message ?? "Failed to add bulk of products");
+    } catch (e) {
+      return Resource.failure("Failed to add bulk of products");
+    }
+  }
 }

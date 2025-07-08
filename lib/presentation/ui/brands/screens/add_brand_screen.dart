@@ -136,15 +136,15 @@ class _AddBrandScreenState extends State<AddBrandScreen> {
                     },
                     child: BlocBuilder<BrandsCubit,BrandsState>(
                       buildWhen: (prevState, currentState) {
-                        if (prevState.imageFile != currentState.imageFile) return true;
+                        if (prevState.excelFile != currentState.excelFile) return true;
                         return false;
                       },
                       builder: (context,state) {
-                        if (state.imageFile != null) {
+                        if (state.excelFile != null) {
                           return ClipRRect(
                             borderRadius: BorderRadius.circular(90),
                             child: Image.file(
-                              File(state.imageFile!.path),
+                              File(state.excelFile!.path),
                               fit: BoxFit.cover,
                               width: 180,
                               height: 180,

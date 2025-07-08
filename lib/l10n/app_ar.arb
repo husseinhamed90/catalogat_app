@@ -24,8 +24,8 @@
   "label_price2Hint": "أدخل سعر الجملة",
   "label_selectBrand": "اختر البراند",
   "label_selectBrandHint": "اختر البراند",
-  "action_createProduct": "إنشاء منتج",
-  "title_add_product_screen": "إضافة منتج",
+  "action_createProduct": "إضافة المنتجات",
+  "title_add_product_screen": "إضافة منتجات",
   "action_editProduct": "تحديث المنتج",
   "title_edit_product_screen": "تحديث المنتج",
   "price_1_value": "السعر : ",
@@ -95,5 +95,10 @@
   "popUp_title_applyChanges": "حفظ التغييرات",
   "action_yes": "نعم",
   "action_ignore": "تجاهل",
-  "popUp_confirmation": "هل تريد حفظ التغيرات  ؟"
+  "popUp_confirmation": "هل تريد حفظ التغيرات  ؟",
+  "label_discountPercentage": "نسبة الخصم",
+  "label_discountPercentageHint": "أدخل نسبة الخصم",
+  "error_invalidDiscountPercentage": "الرجاء إدخال نسبة خصم صالحة",
+  "label_addExcelFile": "إضافة ملف إكسل",
+  "error_invalidDiscountPercentageRange": "الرجاء إدخال نسبة خصم صالحة بين 0 و 100"
 }

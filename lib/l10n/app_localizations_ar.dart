@@ -60,6 +60,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get label_addProductImage => 'إضافة صورة للمنتج';
 
   @override
+  String get label_addExcelFile => 'إضافة ملف إكسل';
+
+  @override
   String get label_productName => 'اسم المنتج';
 
   @override
@@ -78,16 +81,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get label_price2Hint => 'أدخل سعر الجملة';
 
   @override
+  String get label_discountPercentage => 'نسبة الخصم';
+
+  @override
+  String get label_discountPercentageHint => 'أدخل نسبة الخصم';
+
+  @override
   String get label_selectBrand => 'اختر البراند';
 
   @override
   String get label_selectBrandHint => 'اختر البراند';
 
   @override
-  String get action_createProduct => 'إنشاء منتج';
+  String get action_createProduct => 'إضافة المنتجات';
 
   @override
-  String get title_add_product_screen => 'إضافة منتج';
+  String get title_add_product_screen => 'إضافة منتجات';
 
   @override
   String get action_editProduct => 'تحديث المنتج';
@@ -303,4 +312,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get popUp_confirmation => 'هل تريد حفظ التغيرات  ؟';
+
+  @override
+  String get error_invalidDiscountPercentage => 'الرجاء إدخال نسبة خصم صالحة';
+
+  @override
+  String get error_invalidDiscountPercentageRange => 'الرجاء إدخال نسبة خصم صالحة بين 0 و 100';
 }

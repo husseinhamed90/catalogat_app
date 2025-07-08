@@ -9,6 +9,6 @@ class UpdateProductUseCase {
   UpdateProductUseCase(this._productsRepository);
 
   Future<Resource<ProductEntity>> call(UpdateProductParams updateProductParams) async {
-    return await _productsRepository.updateProduct(updateProductParams);
+    return await _productsRepository.updateProductWithImageSync(updateProductParams);
   }
 }

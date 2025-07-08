@@ -11,6 +11,7 @@ export 'order_model.dart';
 export 'add_product_params.dart';
 export 'update_product_params.dart';
 export 'delete_product_params.dart';
+export 'delete_brand_with_products_params.dart';
 
 export 'customer_model.dart';
 export 'create_customer_params.dart';
@@ -27,3 +28,6 @@ export 'delete_items_request.dart';
 
 export 'updated_product_positions_model.dart';
 export 'batch_of_products_positions_model.dart';
+
+export 'products_bulk_model.dart';
+export 'dummy_model.dart';

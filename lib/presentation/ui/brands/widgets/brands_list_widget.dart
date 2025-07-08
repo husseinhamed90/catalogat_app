@@ -83,7 +83,7 @@ class BrandsListWidget extends StatelessWidget {
                                   ArgumentsNames.brandsCubit: brandsCubit,
                                 });
                               } else if(value == 2) {
-                                final deletedSuccess = await brandsCubit.deleteBrand(brand.id ?? "");
+                                final deletedSuccess = await brandsCubit.deleteBrandWithProducts(brand.id ?? "");
                                 if(deletedSuccess.$1) {
                                   ScaffoldMessenger.of(globalKey.currentContext!).showSnackBar(
                                     SnackBar(

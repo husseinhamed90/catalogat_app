@@ -155,11 +155,11 @@ class _EditProductScreenState extends State<EditProductScreen> {
                     child: BlocBuilder<BrandsCubit,BrandsState>(
                       bloc: _brandsCubit,
                         buildWhen: (prevState, currentState) {
-                          if (prevState.imageFile != currentState.imageFile) return true;
+                          if (prevState.excelFile != currentState.excelFile) return true;
                           return false;
                         },
                         builder: (context,state) {
-                          if (state.imageFile == null && widget.product.imageUrl == null) {
+                          if (state.excelFile == null && widget.product.imageUrl == null) {
                             return DottedBorder(
                               padding: EdgeInsets.zero,
                               borderType: BorderType.Circle,
@@ -195,12 +195,12 @@ class _EditProductScreenState extends State<EditProductScreen> {
                             borderRadius: BorderRadius.circular(90),
                             child: Builder(
                                 builder: (context) {
-                                  if (state.imageFile?.path.isNotEmpty ?? false) {
+                                  if (state.excelFile?.path.isNotEmpty ?? false) {
                                     return CircleAvatar(
                                       radius: 90,
                                       backgroundColor: Colors.transparent,
                                       backgroundImage: FileImage(
-                                        File(state.imageFile!.path),
+                                        File(state.excelFile!.path),
                                       ),
                                     );
                                   }

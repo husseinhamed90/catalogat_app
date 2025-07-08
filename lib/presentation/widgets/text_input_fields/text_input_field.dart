@@ -2,6 +2,7 @@ import 'package:catalogat_app/core/dependencies.dart';
 
 class TextInputField extends StatelessWidget {
   final String? label;
+  final TextInputType? keyboardType;
   final String hint;
   final int? maxLines;
   final TextEditingController controller;
@@ -14,6 +15,7 @@ class TextInputField extends StatelessWidget {
     super.key,
     this.maxLines,
     this.label,
+    this.keyboardType,
     required this.focusNode,
     required this.hint,
     required this.controller,
@@ -42,6 +44,7 @@ class TextInputField extends StatelessWidget {
           maxLines: maxLines,
           autovalidateMode: AutovalidateMode.onUserInteraction,
           focusNode: focusNode,
+          keyboardType: keyboardType,
           controller: controller,
           decoration: InputDecoration(
             hintText: hint,
