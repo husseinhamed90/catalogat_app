@@ -198,6 +198,21 @@ class _ProductItemWidgetState extends State<ProductItemWidget> {
                       ),
                     )
                 ),
+                if(widget.item.quantity != null)...[
+                  PositionedDirectional(
+                      top: 8,
+                      start: 8,
+                      child: AutoSizeText(
+                          maxLines: 1,
+                          widget.item.quantity!.toString(),
+                          style: TextStyle(
+                            color: Colors.red,
+                            fontWeight: FontWeight.w600,
+                            fontSize: FontSize.large,
+                          )
+                      )
+                  ),
+                ]
               ]
           ),
         ),

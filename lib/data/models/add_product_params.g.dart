@@ -10,6 +10,7 @@ AddProductParams _$AddProductParamsFromJson(Map<String, dynamic> json) =>
     AddProductParams(
       name: json['product_name'] as String?,
       productImage: json['product_image'] as String?,
+      quantity: (json['quantity'] as num?)?.toInt(),
       brandId: json['brand_id'] as String?,
       price1: (json['price_1'] as num?)?.toDouble(),
       price2: (json['price_2'] as num?)?.toDouble(),
@@ -24,4 +25,5 @@ Map<String, dynamic> _$AddProductParamsToJson(AddProductParams instance) =>
       'price_1': instance.price1,
       'price_2': instance.price2,
       'product_code': instance.productCode,
+      'quantity': instance.quantity,
     };

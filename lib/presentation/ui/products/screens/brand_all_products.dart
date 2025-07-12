@@ -113,6 +113,7 @@ class _BrandAllProductsState extends State<BrandAllProducts> {
       child: PrimaryScaffold(
         backgroundColor: AppColors.background,
         appBar: PrimaryAppBar(
+            isCenterTitle: false,
             actions: [
               BlocBuilder<BrandsCubit, BrandsState>(
                 buildWhen: (previous, current) {
@@ -130,14 +131,28 @@ class _BrandAllProductsState extends State<BrandAllProducts> {
                       ),
                     ));
                   }
-                  return IconButton(
-                    icon: SvgPicture.asset(
-                      Assets.icons.icGeneratePdf,
-                      color: Colors.black,
-                    ),
-                    onPressed: () async{
-                      widget.brandsCubit.getBrandProductsPdf(widget.brand);
-                    },
+                  return Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                          _pendingProducts.length.toString(),
+                          style: TextStyle(
+                            color: Colors.red,
+                            fontSize: FontSize.large,
+                            fontWeight: FontWeight.w600,
+                          )
+                      ),
+                      Gap(Dimens.horizontalSemiSmall),
+                      IconButton(
+                        icon: SvgPicture.asset(
+                          Assets.icons.icGeneratePdf,
+                          color: Colors.black,
+                        ),
+                        onPressed: () async{
+                          widget.brandsCubit.getBrandProductsPdf(widget.brand);
+                        },
+                      ),
+                    ],
                   );
                 },
               ),

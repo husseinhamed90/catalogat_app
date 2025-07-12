@@ -39,6 +39,11 @@ class BrandProductsListWidget extends StatelessWidget {
                           style: TextStyle(color: AppColors.textColor, fontWeight: FontWeight.bold, fontSize: FontSize.xMedium))
                       ),
                       if(products.isNotEmpty)...[
+                        AutoSizeText(
+                          maxLines: 1,
+                          "${products.length}",
+                          style: TextStyle(color: Colors.red, fontWeight: FontWeight.w600, fontSize: FontSize.large),
+                        ),
                         Gap(Dimens.horizontalLarge),
                         InkWell(
                             onTap: () {

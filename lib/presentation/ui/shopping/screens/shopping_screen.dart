@@ -131,13 +131,27 @@ class _ShoppingScreenState extends State<ShoppingScreen> {
                               ),
                             ),
                             Gap(Dimens.verticalXSmall),
-                            Text(
-                              '${widget.product.price2?.formatAsCurrency()} ${context.l10n.currency}',
-                              style: TextStyle(
-                                fontSize: FontSize.large,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black54,
-                              ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  '${widget.product.price2?.formatAsCurrency()} ${context.l10n.currency}',
+                                  style: TextStyle(
+                                    fontSize: FontSize.large,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black54,
+                                  ),
+                                ),
+                                Text(
+                                  maxLines: 1,
+                                  'Q: ${widget.product.quantity?.toString() ?? '0'}',
+                                  style: TextStyle(
+                                    fontSize: FontSize.large,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.red,
+                                  ),
+                                ),
+                              ],
                             ),
                             Gap(Dimens.verticalXSmall),
                             Container(

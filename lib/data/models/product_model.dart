@@ -22,12 +22,15 @@ class ProductModel implements EntityConverter<ProductModel, ProductEntity> {
   @JsonKey(name: 'position')
   final int? position;
 
+  final int? quantity;
+
   ProductModel({
     this.id,
     this.name,
     this.price1,
     this.price2,
     this.brandId,
+    this.quantity,
     this.imageUrl,
     this.position,
     this.productCode,
@@ -48,6 +51,7 @@ class ProductModel implements EntityConverter<ProductModel, ProductEntity> {
       brandId: brandId,
       position: position,
       imageUrl: imageUrl,
+      quantity: quantity,
       productCode: productCode,
     );
   }

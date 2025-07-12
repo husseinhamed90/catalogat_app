@@ -18,10 +18,12 @@ Future<List<AddProductParams>> readProductsFromExcel(String? filePath) async {
 
       String itemCode = row[0]?.value.toString() ?? '';
       String description = row[1]?.value.toString() ?? '';
+      int quantity = int.tryParse(row[2]?.value.toString() ?? '0') ?? 0;
       double consumerPrice = double.tryParse(row[4]?.value.toString() ?? '0') ?? 0;
       if (itemCode.isEmpty || description.isEmpty || itemCode == "End") continue;
       products.add(AddProductParams(
         name: description,
+        quantity: quantity,
         productCode: itemCode,
         price1: consumerPrice,
       ));

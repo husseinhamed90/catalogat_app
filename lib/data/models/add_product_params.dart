@@ -16,10 +16,12 @@ class AddProductParams {
   double? price2;
   @JsonKey(name: 'product_code')
   String? productCode;
+  int? quantity;
 
   AddProductParams({
     this.name,
     this.productImage,
+    this.quantity,
     this.brandId,
     this.price1,
     this.price2,
@@ -35,6 +37,7 @@ class AddProductParams {
     String? name,
     String? brandId,
     double? price1,
+    int? quantity,
     double? price2,
     String? productImage,
     String? productCode,
@@ -45,6 +48,7 @@ class AddProductParams {
       brandId: brandId ?? this.brandId,
       price1: price1 ?? this.price1,
       price2: price2 ?? this.price2,
+      quantity: quantity ?? this.quantity,
       productCode: productCode ?? this.productCode,
     );
   }
