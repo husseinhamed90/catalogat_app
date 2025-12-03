@@ -244,7 +244,6 @@ class PdfService {
                   ],
                 ),
               ),
-              pw.SizedBox(height: 5),
               pw.Column(
                   mainAxisSize: pw.MainAxisSize.min,
                   crossAxisAlignment: pw.CrossAxisAlignment.start,
@@ -278,7 +277,7 @@ class PdfService {
                     ),
                   ]
               ),
-              pw.SizedBox(height: 15),
+              pw.SizedBox(height: 5),
             ],
           ),
         )
@@ -307,7 +306,7 @@ class PdfService {
                 style: pw.TextStyle(fontSize: 22, fontWeight: pw.FontWeight.bold),
               ),
             ),
-            pw.SizedBox(height: 18),
+            pw.SizedBox(height: 10),
             ...chunkList(brand.products, 3).map((rowProducts) {
               return pw.Padding(
                 padding: const pw.EdgeInsets.only(bottom: 10), // ← spacing بين الصفوف
