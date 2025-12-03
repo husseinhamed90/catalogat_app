@@ -86,10 +86,10 @@ class PdfService {
               child: pw.Table(
                 border: pw.TableBorder.all(),
                 columnWidths: {
-                  0: pw.FlexColumnWidth(2),
+                  0: pw.FlexColumnWidth(1.5),
                   1: pw.FlexColumnWidth(1),
                   2: pw.FlexColumnWidth(3),
-                  3: pw.FlexColumnWidth(2),
+                  3: pw.FlexColumnWidth(3),
                 },
                 defaultVerticalAlignment: pw.TableCellVerticalAlignment.middle,
                 children: [
@@ -154,6 +154,14 @@ class PdfService {
     return file;
   }
 
+  static List<List<T>> chunkList<T>(List<T> list, int size) {
+    List<List<T>> chunks = [];
+    for (var i = 0; i < list.length; i += size) {
+      chunks.add(list.sublist(i, i + size > list.length ? list.length : i + size));
+    }
+    return chunks;
+  }
+
   static Future<File?> generateProductsPdf(BrandEntity brand) async {
     final pdf = pw.Document();
 
@@ -181,7 +189,6 @@ class PdfService {
       return pw.Directionality(
         textDirection: pw.TextDirection.rtl,
         child: pw.Container(
-          width: 130,
           decoration: pw.BoxDecoration(
             border: pw.Border.all(color: PdfColors.grey300),
             borderRadius: pw.BorderRadius.circular(12),
@@ -191,8 +198,7 @@ class PdfService {
           child: pw.Column(
             children: [
               pw.Container(
-                width: 120,
-                height: 70,
+                height: 120,
                 decoration: pw.BoxDecoration(
                   color: PdfColors.white,
                   borderRadius: pw.BorderRadius.only(
@@ -201,6 +207,7 @@ class PdfService {
                   ),
                 ),
                 child: pw.Image(
+                  height: 120,
                   pw.MemoryImage(
                       product.imageUrl == null || product.imageUrl!.isEmpty
                           ? imageBytes.buffer.asUint8List()
@@ -237,7 +244,7 @@ class PdfService {
                   ],
                 ),
               ),
-              pw.SizedBox(height: 15),
+              pw.SizedBox(height: 5),
               pw.Column(
                   mainAxisSize: pw.MainAxisSize.min,
                   crossAxisAlignment: pw.CrossAxisAlignment.start,
@@ -266,17 +273,6 @@ class PdfService {
                                 maxLines: 1,
                               )
                           ),
-                          pw.SizedBox(height: 5),
-                          pw.FittedBox(
-                              child: pw.Directionality(
-                                  textDirection: pw.TextDirection.rtl,
-                                  child: pw.Text(
-                                      style: pw.TextStyle(color: PdfColors.black, fontWeight: pw.FontWeight.normal, fontSize: 12),
-                                      maxLines: 1,
-                                      globalKey.currentContext!.l10n.price_2_value((product.price2 ?? 0.0).formatAsCurrency())
-                                  )
-                              )
-                          )
                         ],
                       ),
                     ),
@@ -312,11 +308,20 @@ class PdfService {
               ),
             ),
             pw.SizedBox(height: 18),
-            pw.Wrap(
-              spacing: 5,
-              runSpacing: 5,
-              children: brand.products.map((p) => productCard(p)).toList(),
-            ),
+            ...chunkList(brand.products, 3).map((rowProducts) {
+              return pw.Padding(
+                padding: const pw.EdgeInsets.only(bottom: 10), // ← spacing بين الصفوف
+                child: pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  children: rowProducts.map((p) {
+                    return pw.Container(
+                      width: (PdfPageFormat.a4.width - 60) / 3, // عرض ثابت للكارت
+                      child: productCard(p),
+                    );
+                  }).toList(),
+                ),
+              );
+            }),
           ];
         },
       ),
